@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Asset Manager</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- ── Header ────────────────────────────────────────────── -->
+    <header class="header">
+      <div class="header-content">
+        <h1>IT Asset Manager</h1>
+        <p class="subtitle">Track and manage your organization's IT inventory</p>
+      </div>
+      <button class="btn btn-primary" id="add-asset-btn">+ New Asset</button>
+    </header>
+
+    <!-- ── Notification Banner ───────────────────────────────── -->
+    <!-- Hidden by default, shown/hidden via JS classList toggle -->
+    <div id="notification" class="notification" role="alert"></div>
+
+    <!-- ── Filters ───────────────────────────────────────────── -->
+    <section class="filters-bar">
+      <div class="filter-group">
+        <label for="filter-status">Status</label>
+        <select id="filter-status">
+          <option value="">All statuses</option>
+          <option value="available">Available</option>
+          <option value="in_use">In Use</option>
+          <option value="repair">Repair</option>
+          <option value="retired">Retired</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-type">Type</label>
+        <select id="filter-type">
+          <option value="">All types</option>
+          <option value="laptop">Laptop</option>
+          <option value="monitor">Monitor</option>
+          <option value="keyboard">Keyboard</option>
+          <option value="mouse">Mouse</option>
+          <option value="headset">Headset</option>
+          <option value="license">License</option>
+          <option value="server">Server</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <span class="asset-count" id="asset-count">Loading...</span>
+    </section>
+
+    <!-- ── Asset Table ───────────────────────────────────────── -->
+    <section class="table-wrapper">
+      <table class="asset-table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Serial Number</th>
+            <th>Assigned To</th>
+            <th>Status</th>
+            <th>Purchase Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="asset-table-body">
+          <!-- Rows rendered dynamically by ui.js -->
+          <tr>
+            <td colspan="8" class="empty-state">Loading assets...</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ── Asset Form (Create / Edit) ────────────────────────── -->
+    <!-- Hidden by default, toggled via .visible class in ui.js -->
+    <section id="form-section" class="form-section">
+      <h2 id="form-title">New Asset</h2>
+      <form id="asset-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="asset_type">Type *</label>
+            <select name="asset_type" id="asset_type" required>
+              <option value="">Select type...</option>
+              <option value="laptop">Laptop</option>
+              <option value="monitor">Monitor</option>
+              <option value="keyboard">Keyboard</option>
+              <option value="mouse">Mouse</option>
+              <option value="headset">Headset</option>
+              <option value="license">License</option>
+              <option value="server">Server</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="brand">Brand *</label>
+            <input type="text" name="brand" id="brand" placeholder="e.g. Dell, Lenovo, HP" required>
+          </div>
+
+          <div class="form-group">
+            <label for="model">Model *</label>
+            <input type="text" name="model" id="model" placeholder="e.g. Latitude 5540" required>
+          </div>
+
+          <div class="form-group">
+            <label for="serial_number">Serial Number *</label>
+            <input type="text" name="serial_number" id="serial_number" placeholder="e.g. DL-2024-001" required>
+          </div>
+
+          <div class="form-group">
+            <label for="assigned_to">Assigned To</label>
+            <input type="text" name="assigned_to" id="assigned_to" placeholder="Employee name (leave empty if unassigned)">
+          </div>
+
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select name="status" id="status">
+              <option value="available">Available</option>
+              <option value="in_use">In Use</option>
+              <option value="repair">Repair</option>
+              <option value="retired">Retired</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="purchase_date">Purchase Date</label>
+            <input type="date" name="purchase_date" id="purchase_date">
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="notes">Notes</label>
+            <textarea name="notes" id="notes" rows="3" placeholder="Additional details (specs, location, etc.)"></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="form-submit-btn">Create</button>
+          <button type="button" class="btn btn-secondary" id="form-cancel-btn">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+  </div>
+
+  <!-- type="module" enables ES module imports (import/export syntax) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

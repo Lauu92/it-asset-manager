@@ -1,0 +1,5 @@
+# Prevent directory listing for security
+Options -Indexes
+
+# Set default charset
+AddDefaultCharset UTF-8

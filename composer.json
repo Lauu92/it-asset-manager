@@ -1,0 +1,13 @@
+{
+    "name": "laura/it-asset-manager",
+    "description": "IT Asset Management System — CRUD with PHP + vanilla JS",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=8.1"
+    }
+}
